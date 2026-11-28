@@ -37,10 +37,10 @@ html {
    VARIABLES & BASE
 ======================== */
 :root {
-  --bg-color: #130f0c;          /* espresso brown */
-  --second-bg-color: #1b1612;
-  --text-color: #f0e8dd;        /* warm white, same colour family as the background */
-  --main-color: #e8c9a0;        /* sand, a light tint of the background colour */
+  --bg-color: #121110;          /* warm charcoal */
+  --second-bg-color: #1b1a18;
+  --text-color: #ede8df;        /* warm white */
+  --main-color: #e6b872;        /* amber sand */
   --line-color: rgba(255, 255, 255, 0.08);
 }
 
