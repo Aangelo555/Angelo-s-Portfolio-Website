@@ -148,6 +148,15 @@ span {
     color: var(--text-color);
 }
 
+/* AH monogram before the name, same amber as the accent */
+.logo-mark {
+    width: 3.3rem;
+    height: 2.4rem;
+    margin-right: 1.2rem;
+    vertical-align: -0.3rem; /* lines it up with the bottom of the letters */
+    fill: var(--main-color);
+}
+
 .navbar a {
     position: relative;
     font-size: 1.9rem;
