@@ -52,7 +52,12 @@
             </div>
         </div>
         <div class="home-img">
-            <p id="loading-text">Loading...</p>
+            <!-- shows while the 3D model downloads, three.js hides it once it's ready -->
+            <div class="model-loader" id="model-loader">
+                <span class="loader-percent" id="loader-percent">0%</span>
+                <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+                <span class="loader-label">Loading 3D model</span>
+            </div>
             <canvas id="three-canvas"></canvas>
         </div>
     </section>
@@ -144,7 +149,7 @@
         <div class="footer-row">
             <div>
                 <p class="footer-sub">Designed and coded by Angelo Howe with HTML, CSS, JavaScript, Three.js and WebGL.</p>
-                <p class="footer-note">Hosted on Vercel. Last updated Nov 2026</p>
+                <p class="footer-note">Hosted on Vercel. Last updated Dec 2026</p>
             </div>
             <div class="footer-links">
                 <a href="https://github.com/Aangelo555" target="_blank">GitHub</a>

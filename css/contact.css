@@ -4,20 +4,15 @@
 ========================================================== */
 
 .contact-page {
-    padding-top: 18rem;
+    padding-top: 20rem;
     padding-bottom: 12rem;
 }
 
-.contact-wrapper {
-    max-width: 110rem;
-    margin: 0 auto;
-}
-
 .contact-title {
-    font-size: 8rem;
+    font-size: 10rem;
     font-weight: 700;
-    line-height: 1.1;
-    margin-bottom: 5rem;
+    line-height: 0.9;
+    margin-bottom: 7rem;
 }
 
 .contact-grid {
@@ -123,15 +118,74 @@
 }
 
 .contact-form .btn {
-    align-self: flex-start;
     cursor: pointer;
+}
+
+/* while the message is sending */
+.contact-form .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* button with the sent / error message under it */
+.form-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+}
+
+.form-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 1.6rem;
+    line-height: 1.5;
+}
+
+.form-status i {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.form-status.success {
+    color: var(--main-color);
+}
+
+.form-status.error {
+    color: #f0a39a;
+}
+
+.form-status a {
+    color: var(--text-color);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+/* nothing to show yet, so no empty gap under the button */
+.form-status:empty {
+    display: none;
 }
 
 /* tablets: form goes under the info */
 @media (max-width: 991px) {
+    .contact-page {
+        padding-top: 14rem;
+    }
+
+    .contact-title {
+        font-size: 6.4rem;
+    }
+
     .contact-grid {
         grid-template-columns: 1fr;
         gap: 5rem;
+    }
+
+    /* under 16px makes iPhones zoom in when you tap a box */
+    .contact-form input,
+    .contact-form textarea {
+        font-size: 16px;
     }
 }
 

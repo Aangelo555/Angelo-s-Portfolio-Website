@@ -1,13 +1,13 @@
 /* ==========================================================
    ABOUT PAGE
-   Intro, photo and bio, journey and tech stack
+   Intro, photo and bio, skills, journey and certifications
 ========================================================== */
 
 /* the whole page sits on one 12 column grid.
-   bio, journey details and tech chips all start at column 6, so they line up down the page */
+   bio, tech chips and certs all start at column 6, so they line up down the page */
 .about-main,
-.journey-row,
-.stack-row {
+.stack-row,
+.cert-line {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     column-gap: 3rem;
@@ -42,6 +42,7 @@
 .about-photo img {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     transition: transform 0.8s ease;
@@ -58,10 +59,17 @@
 }
 
 .about-bio p {
-    font-size: 2rem;
+    font-size: 1.9rem;
     line-height: 1.75;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.72);
     margin-bottom: 2.6rem;
+}
+
+/* first paragraph bigger and brighter, so it reads like a subheading */
+.about-bio .bio-lead {
+    font-size: 2.6rem;
+    line-height: 1.45;
+    color: var(--text-color);
 }
 
 /* three facts side by side under the bio */
@@ -76,7 +84,7 @@
 
 .about-facts dt {
     font-size: 1.5rem;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.6);
     margin-bottom: 0.6rem;
 }
 
@@ -84,7 +92,7 @@
     font-size: 1.9rem;
 }
 
-/* ----- Journey and tech stack ----- */
+/* ----- Section headings ----- */
 .about-head {
     font-size: 5.2rem;
     font-weight: 700;
@@ -92,82 +100,11 @@
     margin-bottom: 4rem;
 }
 
-.journey-group + .journey-group {
-    margin-top: 6rem;
-}
-
-.group-label {
-    font-size: 1.6rem;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.5);
-    padding-bottom: 1.6rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-/* year, name, details */
-.journey-row {
-    align-items: baseline;
-    padding: 3.2rem 0;
-    border-bottom: 1px solid var(--line-color);
-}
-
-.journey-year {
-    grid-column: 1 / span 2;
-    font-size: 1.6rem;
-    color: rgba(255, 255, 255, 0.5);
-}
-
-.journey-row h4 {
-    grid-column: 3 / span 3;
-    font-size: 2.6rem;
-    font-weight: 600;
-    line-height: 1.2;
-}
-
-.journey-detail {
-    grid-column: 6 / span 7;
-}
-
-.journey-detail p {
-    font-size: 1.8rem;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.85);
-}
-
-.journey-detail ul {
-    list-style: none;
-    margin-top: 1.4rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-}
-
-.journey-detail li {
-    font-size: 1.6rem;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.6);
-}
-
-/* organisation names */
-.journey-detail strong {
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.85);
-}
-
-.journey-detail a {
-    color: var(--main-color);
-    text-decoration: underline;
-}
-
-/* category on the left, chips from column 6 */
+/* ----- Skills ----- */
+/* skill on the left, chips from column 6 */
 .stack-row {
     align-items: center;
-    padding: 2.4rem 0;
-    border-bottom: 1px solid var(--line-color);
-}
-
-.stack-row:first-child {
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 1.6rem 0;
 }
 
 .stack-row h3 {
@@ -213,7 +150,252 @@
     filter: brightness(0) invert(1);
 }
 
-/* tablets: photo and bio side by side but tighter, rows stack */
+/* ----- Journey ----- */
+/* school name with its years above it */
+.chapter-head {
+    margin-bottom: 2.4rem;
+}
+
+.journey-list + .chapter-head,
+.vol-list + .chapter-head {
+    margin-top: 10rem;
+}
+
+.chapter-head p {
+    font-size: 1.5rem;
+    color: var(--main-color);
+    margin-bottom: 0.4rem;
+}
+
+.chapter-head h3 {
+    font-size: 2rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.journey-list {
+    list-style: none;
+}
+
+/* tag in the first 2 columns, title and line from column 3 (same as the cert names) */
+.j-row {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 3rem;
+    align-items: baseline;
+    padding: 2.4rem 0;
+}
+
+.j-tag {
+    grid-column: 1 / span 2;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.j-text {
+    grid-column: 3 / span 9;
+}
+
+.j-title {
+    font-size: 4.8rem;
+    font-weight: 600;
+    font-stretch: 112%;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    transition: color 0.3s ease;
+}
+
+/* short points under the title, with a small gold dash */
+.j-points {
+    list-style: none;
+    max-width: 68rem;
+    margin-top: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.j-points li {
+    position: relative;
+    padding-left: 2.4rem;
+    font-size: 1.7rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color 0.3s ease;
+}
+
+.j-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 1.2rem;
+    height: 1px;
+    background: var(--main-color);
+}
+
+/* volunteering: org name where the tags go, what I did where the titles go */
+.vol-list {
+    list-style: none;
+}
+
+.vol-row {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 3rem;
+    align-items: baseline;
+    padding: 1.2rem 0;
+}
+
+.vol-row b {
+    grid-column: 1 / span 2;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.vol-row p {
+    grid-column: 3 / span 9;
+    font-size: 1.8rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.j-text a {
+    color: var(--main-color);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+/* hovering a row fades the others and turns its title gold (mouse only) */
+@media (hover: hover) and (pointer: fine) {
+    .journey-list:has(.j-row:hover) .j-row:not(:hover) .j-title,
+    .journey-list:has(.j-row:hover) .j-row:not(:hover) li {
+        color: rgba(255, 255, 255, 0.25);
+    }
+
+    .j-row:hover .j-title {
+        color: var(--main-color);
+    }
+}
+
+/* ----- Certifications ----- */
+/* preview, name, then issuer and date from column 6. whole row is a link */
+.cert-line {
+    align-items: center;
+    padding: 1.6rem 0;
+    color: var(--text-color);
+}
+
+.cert-line img {
+    grid-column: 1 / span 2;
+    width: 100%;
+    max-width: 14rem;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 6px;
+    opacity: 0.85;
+    transition: opacity 0.3s ease;
+}
+
+.cert-line h3 {
+    grid-column: 3 / span 3;
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: color 0.3s ease;
+}
+
+.cert-info {
+    grid-column: 6 / span 7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.cert-info p {
+    font-size: 1.8rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.cert-view {
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.6);
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.cert-view i {
+    vertical-align: middle;
+}
+
+.cert-line:hover img {
+    opacity: 1;
+}
+
+.cert-line:hover h3,
+.cert-line:hover .cert-view {
+    color: var(--main-color);
+}
+
+/* link to the full certs page */
+.about-more {
+    display: inline-block;
+    margin-top: 2.4rem;
+    font-size: 1.7rem;
+    color: var(--main-color);
+}
+
+.about-more i {
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+}
+
+.about-more:hover i {
+    transform: translateX(0.5rem);
+}
+
+/* ----- Next page link ----- */
+.about-next {
+    padding-top: 4rem;
+}
+
+.next-link {
+    display: inline-block;
+    color: var(--text-color);
+}
+
+.next-link small {
+    display: block;
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 1rem;
+}
+
+.next-link strong {
+    font-size: 6.4rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    transition: color 0.3s ease;
+}
+
+.next-link i {
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+}
+
+.next-link:hover strong {
+    color: var(--main-color);
+}
+
+.next-link:hover i {
+    transform: translateX(1rem);
+}
+
+/* tablets: photo on top of bio, rows stack */
 @media (max-width: 991px) {
     .about-intro {
         padding-top: 14rem;
@@ -234,27 +416,69 @@
         grid-column: 1 / span 12;
     }
 
-    .journey-row,
+    .about-head {
+        font-size: 4.2rem;
+    }
+
+    .next-link strong {
+        font-size: 4.8rem;
+    }
+
+    /* skills: name on top of the chips */
     .stack-row {
         row-gap: 1rem;
     }
 
-    .journey-year {
-        grid-column: 1 / span 12;
-    }
-
-    .journey-row h4,
-    .journey-detail,
     .stack-row h3,
     .stack-row .tech-list {
         grid-column: 1 / span 12;
     }
 
-    .about-head {
-        font-size: 4.2rem;
+    /* journey: smaller titles, wider tag column */
+    .j-tag {
+        grid-column: 1 / span 3;
+    }
+
+    .j-text,
+    .vol-row p {
+        grid-column: 4 / span 9;
+    }
+
+    .vol-row b {
+        grid-column: 1 / span 3;
+    }
+
+    .j-title {
+        font-size: 3.6rem;
+    }
+
+    /* certs: preview on the left, name and info stack next to it */
+    .cert-line {
+        grid-template-columns: 12rem 1fr;
+        column-gap: 2rem;
+        row-gap: 0.6rem;
+    }
+
+    .cert-line img {
+        grid-column: 1;
+        grid-row: span 2;
+    }
+
+    .cert-line h3,
+    .cert-info {
+        grid-column: 2;
+    }
+
+    .cert-line h3 {
+        font-size: 2rem;
+    }
+
+    .cert-info p {
+        font-size: 1.6rem;
     }
 }
 
+/* phones */
 @media (max-width: 600px) {
     .about-intro h1 {
         font-size: 4.4rem;
@@ -264,8 +488,45 @@
         font-size: 1.8rem;
     }
 
+    .about-bio .bio-lead {
+        font-size: 2.2rem;
+    }
+
     .about-facts {
         grid-template-columns: 1fr;
         gap: 1.6rem;
+    }
+
+    /* journey: tag above the title */
+    .j-row {
+        row-gap: 0.4rem;
+    }
+
+    .j-tag,
+    .j-text,
+    .vol-row b,
+    .vol-row p {
+        grid-column: 1 / span 12;
+    }
+
+    .vol-row {
+        row-gap: 0.2rem;
+    }
+
+    .j-title {
+        font-size: 2.8rem;
+    }
+
+    .cert-line {
+        grid-template-columns: 9rem 1fr;
+    }
+
+    .next-link strong {
+        font-size: 3.6rem;
+    }
+
+    /* not enough room for "View", the whole row is still a link */
+    .cert-view {
+        display: none;
     }
 }

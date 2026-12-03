@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact | Angelo Howe</title>
-    <meta name="description" content="Portfolio of Angelo Howe, a Year 2 Information Technology student at Republic Polytechnic specialising in Full Stack Development. Projects, skills and contact details.">
+    <meta name="description" content="Contact Angelo Howe, a Year 2 Information Technology student at Republic Polytechnic looking for a web development internship from March 2027.">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/contact.css">
     <link rel="icon" type="image/png" href="./assets/favicon_v15.png">
@@ -29,38 +29,40 @@
 
     <!-- ===== CONTACT ===== -->
     <section class="contact-page">
-        <div class="contact-wrapper">
-            <h1 class="contact-title reveal">Get in Touch</h1>
+        <h1 class="contact-title reveal">Get in Touch</h1>
 
-            <div class="contact-grid reveal">
-                <div class="contact-info">
-                    <p>I'm looking for an internship starting March 2027. Send me a message and I'll get back to you as soon as I can.</p>
-                    <a href="mailto:angelohowedeleon@gmail.com" class="contact-email"><i class="bx bx-envelope"></i> angelohowedeleon@gmail.com</a>
-                    <div class="contact-links">
-                        <a href="https://github.com/Aangelo555" target="_blank"><i class="bx bxl-github"></i> github.com/Aangelo555</a>
-                        <a href="https://www.linkedin.com/in/angelo-h-a74b47377/" target="_blank"><i class="bx bxl-linkedin-square"></i> Angelo Howe</a>
-                        <span><i class="bx bx-map"></i> Singapore</span>
-                    </div>
+        <div class="contact-grid reveal">
+            <div class="contact-info">
+                <p>I'm looking for an internship starting March 2027. Send me a message and I'll get back to you as soon as I can.</p>
+                <a href="mailto:angelohowedeleon@gmail.com" class="contact-email"><i class="bx bx-envelope"></i> angelohowedeleon@gmail.com</a>
+                <div class="contact-links">
+                    <a href="https://github.com/Aangelo555" target="_blank"><i class="bx bxl-github"></i> github.com/Aangelo555</a>
+                    <a href="https://www.linkedin.com/in/angelo-h-a74b47377/" target="_blank"><i class="bx bxl-linkedin-square"></i> Angelo Howe</a>
+                    <span><i class="bx bx-map"></i> Singapore</span>
                 </div>
+            </div>
 
-                <form class="contact-form" action="https://formspree.io/f/xaeezozg" method="POST">
-                    <div class="form-row">
-                        <div>
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" placeholder="Your name" required>
-                        </div>
-                        <div>
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
-                        </div>
+            <form class="contact-form" action="https://formspree.io/f/xaeezozg" method="POST">
+                <div class="form-row">
+                    <div>
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
                     </div>
                     <div>
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" placeholder="What's on your mind?" required></textarea>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
                     </div>
-                    <button type="submit" class="btn">Send Message</button>
-                </form>
-            </div>
+                </div>
+                <div>
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="What's on your mind?" required></textarea>
+                </div>
+                <div class="form-bottom">
+                    <button type="submit" class="btn" id="form-btn">Send Message</button>
+                    <!-- success or error message shows under the button, aria-live so screen readers read it out -->
+                    <p class="form-status" id="form-status" aria-live="polite"></p>
+                </div>
+            </form>
         </div>
     </section>
 
@@ -71,7 +73,7 @@
         <div class="footer-row">
             <div>
                 <p class="footer-sub">Designed and coded by Angelo Howe with HTML, CSS, JavaScript, Three.js and WebGL.</p>
-                <p class="footer-note">Hosted on Vercel. Last updated Nov 2026</p>
+                <p class="footer-note">Hosted on Vercel. Last updated Dec 2026</p>
             </div>
             <div class="footer-links">
                 <a href="https://github.com/Aangelo555" target="_blank">GitHub</a>
@@ -82,5 +84,43 @@
     </footer>
 
     <script src="js/script.js"></script>
+
+    <!-- contact form: sends to Formspree in the background so you stay on the page -->
+    <script>
+        const form = document.querySelector('.contact-form');
+        const formBtn = document.querySelector('#form-btn');
+        const formStatus = document.querySelector('#form-status');
+
+        function showStatus(text, type) {
+            formStatus.innerHTML = text;
+            formStatus.className = 'form-status ' + type;
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            formBtn.disabled = true;
+            formBtn.textContent = 'Sending...';
+            showStatus('', '');
+
+            try {
+                const res = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { Accept: 'application/json' }
+                });
+
+                if (!res.ok) throw new Error();
+
+                form.reset();
+                showStatus('<i class="bx bx-check-circle"></i><span>Thanks! Your message is sent. I\'ll get back to you soon.</span>', 'success');
+            } catch {
+                showStatus('<i class="bx bx-error-circle"></i><span>Couldn\'t send your message. Try again, or email me at <a href="mailto:angelohowedeleon@gmail.com">angelohowedeleon@gmail.com</a>.</span>', 'error');
+            }
+
+            formBtn.disabled = false;
+            formBtn.textContent = 'Send Message';
+        });
+    </script>
   </body>
 </html>
