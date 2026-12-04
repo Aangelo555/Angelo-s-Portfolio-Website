@@ -8,25 +8,31 @@
     padding: 12rem 12% 6rem;
 }
 
+/* same layout as the certs page: big title left, intro right */
 .projects-page-header {
-    text-align: center;
-    margin-bottom: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 42rem;
+    gap: 6rem;
+    align-items: end;
+    padding-top: 8rem;
+    margin-bottom: 6rem;
 }
 
 .projects-page-header h1 {
-    font-size: 7rem;
+    font-size: 10rem;
     font-weight: 700;
-    margin-bottom: 1.5rem;
+    line-height: 0.9;
 }
 
 .projects-page-header p {
-    font-size: 1.9rem;
-    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.8rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.75);
 }
 
 .filter-btns {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 1.2rem;
     margin-bottom: 5rem;
     flex-wrap: wrap;
@@ -115,6 +121,7 @@ a.feature-img {
 
 .card-link.read-more:hover {
     background: color-mix(in srgb, var(--main-color) 80%, white);
+    color: var(--bg-color);
     text-decoration: none;
 }
 
@@ -224,10 +231,42 @@ a.feature-img {
     text-decoration: none;
 }
 
+/* in the list, Read more is a plain link like the others, just brighter so it's still the main one */
+.all-view .project-row:not([data-featured]) .card-link.read-more {
+    padding: 0;
+    background: none;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.all-view .project-row:not([data-featured]) .card-link.read-more:hover {
+    background: none;
+    color: var(--main-color);
+}
+
+.all-view .project-row:not([data-featured]) .card-link.read-more i {
+    transition: transform 0.3s ease;
+}
+
+.all-view .project-row:not([data-featured]) .card-link.read-more:hover i {
+    transform: translateX(0.4rem);
+}
+
 /* tablets and phones: big rows stack, list rows stack */
 @media (max-width: 991px) {
     .projects-page {
         padding: 12rem 6% 6rem;
+    }
+
+    .projects-page-header {
+        grid-template-columns: 1fr;
+        gap: 2.4rem;
+        padding-top: 2rem;
+        margin-bottom: 4rem;
+    }
+
+    .projects-page-header h1 {
+        font-size: 6.4rem;
     }
 
     .project-row,

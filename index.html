@@ -39,8 +39,17 @@
     <section class="home" id="home">
         <div class="home-content">
             <h1>Hi, I'm <span>Angelo!</span></h1>
-            <h3>I'm an Aspiring<br><span id="typing-text"></span><span class="cursor">|</span></h3>
-            <p>A Year 2 Information Technology student at Republic Polytechnic, specialising in Full Stack Development. I build web apps from the front end to the database, and I have 3 of them live right now. When I'm not coding, I'm building gaming PCs.</p>
+            <h3>I'm an Aspiring
+                <span class="role-roll" id="role-roll">
+                    <ul>
+                        <li>Front-End Developer</li>
+                        <li>Full-Stack Developer</li>
+                        <li>Business Analyst</li>
+                        <li>Data Analyst</li>
+                    </ul>
+                </span>
+            </h3>
+            <p>A Year 2 Information Technology student at Republic Polytechnic, specialising in Full Stack Development. I build web apps from the front end to the database, and I have 4 of them live right now. When I'm not coding, I'm building gaming PCs.</p>
             <div class="btn-group">
                 <a href="./assets/AngeloResume.pdf" target="_blank" class="btn">Resume</a>
                 <a href="./contact.html" class="btn">Contact</a>
@@ -51,6 +60,8 @@
                 <span class="hero-status">Open to internships from March 2027</span>
             </div>
         </div>
+        <a href="#projects" class="scroll-cue" aria-label="Scroll to my work">Scroll <i class="bx bx-down-arrow-alt"></i></a>
+
         <div class="home-img">
             <!-- shows while the 3D model downloads, three.js hides it once it's ready -->
             <div class="model-loader" id="model-loader">
@@ -84,7 +95,7 @@
         <div class="work-list">
             <a href="case-study.html?id=pc-build-planner" class="work-card reveal" id="work-pc">
                 <div class="work-img">
-                    <img src="./assets/projects/pcbuilder.png" alt="PC Build Planner" class="project-img">
+                    <img src="./assets/projects/pcbuilder.png" alt="PC Build Planner" class="project-img" loading="lazy">
                 </div>
                 <div class="work-info">
                     <div class="work-top">
@@ -100,7 +111,7 @@
             </a>
             <a href="case-study.html?id=angelos-pizza-co" class="work-card reveal" id="work-pizza">
                 <div class="work-img">
-                    <img src="./assets/projects/pizza-cover.jpg" alt="Angelo's Pizza Co. ordering app" class="project-img">
+                    <img src="./assets/projects/pizza-cover.jpg" alt="Angelo's Pizza Co. ordering app" class="project-img" loading="lazy">
                 </div>
                 <div class="work-info">
                     <div class="work-top">
@@ -116,7 +127,7 @@
             </a>
             <a href="case-study.html?id=whos-that-bloke" class="work-card reveal" id="work-bloke">
                 <div class="work-img">
-                    <img src="./assets/projects/Whoisthatbloke.png" alt="Who's That Bloke? game" class="project-img">
+                    <img src="./assets/projects/Whoisthatbloke.png" alt="Who's That Bloke? game" class="project-img" loading="lazy">
                 </div>
                 <div class="work-info">
                     <div class="work-top">
@@ -135,29 +146,51 @@
 
     <div class="divider"></div>
 
-    <!-- ===== CONTACT ===== -->
-    <section class="contact-cta">
-        <h2 class="reveal">Looking for an intern?</h2>
-        <p class="reveal">I'm available for internships from March 2027. Send me a message and I'll get back to you.</p>
-        <a href="./contact.html" class="cta-link reveal">Get in touch <i class="bx bx-right-arrow-alt"></i></a>
-    </section>
-
-    <div class="divider"></div>
-
     <!-- ===== FOOTER ===== -->
-    <footer class="projects-footer">
-        <div class="footer-row">
+    <footer class="site-footer">
+        <div class="footer-cta">
+            <p class="footer-kicker">Looking for an intern from March 2027?</p>
+            <a href="./contact.html" class="footer-big">Let's talk <i class="bx bx-right-arrow-alt"></i></a>
+            <br>
+            <a href="mailto:angelohowedeleon@gmail.com" class="footer-mail">angelohowedeleon@gmail.com</a>
+        </div>
+
+        <div class="footer-grid">
             <div>
-                <p class="footer-sub">Designed and coded by Angelo Howe with HTML, CSS, JavaScript, Three.js and WebGL.</p>
-                <p class="footer-note">Hosted on Vercel. Last updated Dec 2026</p>
+                <h4>Pages</h4>
+                <ul>
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./projects.html">Projects</a></li>
+                    <li><a href="./certs.html">Certs</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
             </div>
-            <div class="footer-links">
-                <a href="https://github.com/Aangelo555" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/angelo-h-a74b47377/" target="_blank">LinkedIn</a>
-                <a href="./contact.html">Contact</a>
+            <div>
+                <h4>Elsewhere</h4>
+                <ul>
+                    <li><a href="https://github.com/Aangelo555" target="_blank">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/angelo-h-a74b47377/" target="_blank">LinkedIn</a></li>
+                    <li><a href="./assets/AngeloResume.pdf" target="_blank">Resume</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Local time</h4>
+                <p><span class="footer-time" id="local-time">--:--</span> in Singapore</p>
+            </div>
+            <div>
+                <h4>Back to top</h4>
+                <button class="to-top" type="button">Scroll up <i class="bx bx-up-arrow-alt"></i></button>
             </div>
         </div>
+
+        <div class="footer-bottom">
+            <p>Designed and coded by Angelo Howe with HTML, CSS, JavaScript, Three.js and WebGL.</p>
+            <p>&copy; 2026 Angelo Howe. Hosted on Vercel.</p>
+        </div>
     </footer>
+
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 
     <script src="js/script.js"></script>
 

@@ -1,3 +1,31 @@
+// used by the animations below, they all turn off if reduce motion is on
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// ===== Smooth scroll (Lenis) =====
+// makes mouse wheel scrolling glide. phones keep their normal scrolling
+let lenis = null;
+
+if (window.Lenis && !reduceMotion) {
+    lenis = new Lenis({ duration: 1.1 });
+
+    function lenisLoop(time) {
+        lenis.raf(time);
+        requestAnimationFrame(lenisLoop);
+    }
+    requestAnimationFrame(lenisLoop);
+}
+
+// links to a section on the same page glide there too, stopping below the navbar
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target || !lenis) return;
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: -110 });
+    });
+});
+
 // Mobile menu
 // opens a full screen menu, the icon swaps between menu and close
 let menuIcon = document.querySelector('#menu-icon');
@@ -8,6 +36,9 @@ function setMenu(open) {
     document.body.classList.toggle('menu-open', open);
     menuIcon.classList.toggle('bx-menu', !open);
     menuIcon.classList.toggle('bx-x', open);
+
+    // page behind the menu shouldn't scroll
+    if (lenis) open ? lenis.stop() : lenis.start();
 }
 
 menuIcon.onclick = () => {
@@ -27,48 +58,33 @@ window.addEventListener('resize', () => {
     if (window.innerWidth > 991) setMenu(false);
 });
 
-// Typing animation
-// web dev roles first, since that's the main goal
-const roles = [
-    "Front-End Developer",
-    "Full-Stack Developer",
-    "Business Analyst",
-    "Data Analyst"
-];
+// ===== Role roller (home) =====
+// the role under "I'm an Aspiring" rolls up to the next one every few seconds
+const roleRoll = document.querySelector('#role-roll');
 
-let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
+if (roleRoll && !reduceMotion) {
+    const list = roleRoll.querySelector('ul');
+    const count = list.children.length;
 
-const typingTarget = document.querySelector('#typing-text');
+    // copy of the first role at the end, so the loop doesn't jump backwards
+    list.appendChild(list.children[0].cloneNode(true));
 
-function type() {
-    const currentRole = roles[roleIndex];
+    let current = 0;
 
-    if (isDeleting) {
-        typingTarget.textContent = currentRole.substring(0, charIndex - 1);
-        charIndex--;
-    } else {
-        typingTarget.textContent = currentRole.substring(0, charIndex + 1);
-        charIndex++;
-    }
+    setInterval(() => {
+        current++;
+        list.style.transition = '';
+        list.style.transform = `translateY(-${current * 100 / (count + 1)}%)`;
 
-    let speed = isDeleting ? 60 : 90;
-
-    if (!isDeleting && charIndex === currentRole.length) {
-        speed = 1500;
-        isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        speed = 400;
-    }
-
-    setTimeout(type, speed);
-}
-
-if (typingTarget) {
-    type();
+        // reached the copy: snap back to the real first one without animating
+        if (current === count) {
+            setTimeout(() => {
+                list.style.transition = 'none';
+                list.style.transform = 'translateY(0)';
+                current = 0;
+            }, 800);
+        }
+    }, 2600);
 }
 
 // Scroll animations
@@ -95,13 +111,174 @@ const observer = new IntersectionObserver((entries) => {
 // watch each card on its own, not the whole grid
 document.querySelectorAll('.reveal, .stagger > *').forEach(item => observer.observe(item));
 
-// Navbar gets a background once you scroll
+// Navbar gets a background once you scroll,
+// hides when you scroll down and comes back when you scroll up
 const header = document.querySelector('.header');
+let lastScrollY = window.scrollY;
+
 function updateHeader() {
-    header.classList.toggle('scrolled', window.scrollY > 20);
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 20);
+
+    const goingDown = y > lastScrollY;
+    const menuOpen = document.body.classList.contains('menu-open');
+    header.classList.toggle('hidden', goingDown && y > 160 && !menuOpen);
+
+    lastScrollY = y;
 }
-window.addEventListener('scroll', updateHeader);
+window.addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
+
+// ===== Headings: words slide up into place =====
+// each word of a big heading is wrapped in a mask, then rises when the heading scrolls in
+function splitWords(heading) {
+    let index = 0;
+
+    function walk(node) {
+        [...node.childNodes].forEach(child => {
+            // text: wrap every word
+            if (child.nodeType === Node.TEXT_NODE) {
+                const parts = child.textContent.split(/(\s+)/);
+                const frag = document.createDocumentFragment();
+
+                parts.forEach(part => {
+                    if (part === '') return;
+                    if (/^\s+$/.test(part)) {
+                        frag.appendChild(document.createTextNode(' '));
+                        return;
+                    }
+                    const word = document.createElement('span');
+                    word.className = 'word';
+                    const inner = document.createElement('span');
+                    inner.textContent = part;
+                    inner.style.setProperty('--i', index++);
+                    word.appendChild(inner);
+                    frag.appendChild(word);
+                });
+
+                child.replaceWith(frag);
+            }
+            // elements like a gold span: keep them, wrap the words inside
+            else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR') {
+                walk(child);
+            }
+        });
+    }
+
+    walk(heading);
+}
+
+const headingObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        headingObserver.unobserve(entry.target);
+    });
+}, { threshold: 0.2 });
+
+if (!reduceMotion) {
+    document.querySelectorAll('h1, h2').forEach(heading => {
+        splitWords(heading);
+        heading.classList.add('split');
+        heading.classList.remove('reveal'); // the words do the animation now
+        headingObserver.observe(heading);
+    });
+}
+
+// ===== Page transition =====
+// clicking a link to another page slides a panel up over this one,
+// then the next page opens with the panel sliding away
+const curtain = document.createElement('div');
+curtain.className = 'page-curtain';
+document.body.appendChild(curtain);
+
+// arrived from a link: start covered, then slide the panel off
+if (!reduceMotion && sessionStorage.getItem('curtain')) {
+    sessionStorage.removeItem('curtain');
+    curtain.style.transform = 'translateY(0)';
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            curtain.style.transform = '';
+            curtain.classList.add('leave');
+        });
+    });
+    curtain.addEventListener('transitionend', () => curtain.classList.remove('leave'), { once: true });
+}
+
+document.querySelectorAll('a[href]').forEach(link => {
+    const href = link.getAttribute('href');
+    const isPage = href.endsWith('.html') || href.includes('.html?');
+    if (!isPage || link.target === '_blank' || reduceMotion) return;
+
+    link.addEventListener('click', (e) => {
+        // let ctrl / cmd click open a new tab like normal
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        sessionStorage.setItem('curtain', '1');
+        curtain.classList.add('cover');
+        setTimeout(() => { window.location.href = href; }, 550);
+    });
+});
+
+// going back with the browser button can show the page still covered, so clear it
+window.addEventListener('pageshow', (e) => {
+    if (e.persisted) curtain.classList.remove('cover', 'leave');
+});
+
+// ===== "View" bubble on project images =====
+if (finePointer && !reduceMotion) {
+    const targets = document.querySelectorAll('.work-img, a.feature-img');
+
+    if (targets.length) {
+        const bubble = document.createElement('div');
+        bubble.className = 'view-cursor';
+        bubble.textContent = 'View';
+        document.body.appendChild(bubble);
+
+        // bubble trails a little behind the mouse
+        let mx = 0, my = 0, bx = 0, by = 0;
+        document.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+
+        function follow() {
+            bx += (mx - bx) * 0.2;
+            by += (my - by) * 0.2;
+            bubble.style.left = bx + 'px';
+            bubble.style.top = by + 'px';
+            requestAnimationFrame(follow);
+        }
+        follow();
+
+        targets.forEach(t => {
+            t.addEventListener('mouseenter', () => bubble.classList.add('on'));
+            t.addEventListener('mouseleave', () => bubble.classList.remove('on'));
+        });
+    }
+}
+
+// ===== Footer: local time and back to top =====
+const localTime = document.querySelector('#local-time');
+
+function updateTime() {
+    localTime.textContent = new Intl.DateTimeFormat('en-SG', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+        timeZone: 'Asia/Singapore'
+    }).format(new Date());
+}
+
+if (localTime) {
+    updateTime();
+    setInterval(updateTime, 30000);
+}
+
+const toTop = document.querySelector('.to-top');
+if (toTop) {
+    toTop.addEventListener('click', () => {
+        if (lenis) lenis.scrollTo(0);
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
 
 // ===== Background: topographic map (WebGL) =====
 // slowly shifting contour lines, like a terrain map, drawn on the graphics card

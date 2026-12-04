@@ -7,6 +7,7 @@
    HERO
 ======================== */
 .home {
+    position: relative; /* for the scroll cue */
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -35,10 +36,17 @@
 }
 
 .home-content h1 {
-    font-size: 7.6rem;
+    font-size: 9.2rem;
     font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
     margin-top: 1.5rem;
     line-height: 1;
+}
+
+/* the words animate in on their own, so skip the fade on the whole heading */
+.home-content > h1.split {
+    animation: none;
 }
 
 .home-content h3 {
@@ -149,14 +157,52 @@
     display: none;
 }
 
-.cursor {
-    color: var(--main-color);
-    animation: blink 0.7s infinite;
+/* ----- Role roller ----- */
+/* one role shows at a time, the list slides up to the next one (script.js) */
+.role-roll {
+    display: block;
+    height: 1.25em;
+    overflow: hidden;
 }
 
-@keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
+.role-roll ul {
+    list-style: none;
+    transition: transform 0.8s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.role-roll li {
+    height: 1.25em;
+    line-height: 1.25em;
+}
+
+/* ----- Scroll cue ----- */
+.scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 4rem;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 0.3s ease;
+}
+
+.scroll-cue i {
+    font-size: 1.8rem;
+    animation: nudge 2s ease-in-out infinite;
+}
+
+.scroll-cue:hover {
+    color: var(--main-color);
+}
+
+@keyframes nudge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(0.5rem); }
 }
 
 /* Hero load-in (home page) */
@@ -181,7 +227,7 @@
     }
 
     .home-content h1 {
-        font-size: 6.5rem;
+        font-size: 7.6rem;
     }
 
     .home-content h3 {
@@ -199,7 +245,9 @@
 @media (max-width: 991px) {
     .home {
         flex-direction: column;
+        min-height: auto; /* full height left a big empty gap under the 3D PC */
         padding-top: 14rem;
+        padding-bottom: 2rem;
     }
 
     .home-content {
@@ -211,6 +259,10 @@
         justify-content: center;
     }
 
+    .scroll-cue {
+        display: none;
+    }
+
     #three-canvas {
         width: 100%;
         max-width: 600px;
@@ -220,7 +272,7 @@
 
 @media (max-width: 600px) {
     .home-content h1 {
-        font-size: 6rem;
+        font-size: 6.4rem;
     }
 
     .home-content h3 {
