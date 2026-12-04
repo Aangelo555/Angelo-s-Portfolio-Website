@@ -4,11 +4,11 @@ My personal portfolio website, where I show my projects, design work, certificat
 
 **Live site:** [angelohowe.vercel.app](https://angelohowe.vercel.app)
 
-![Home page](assets/readme/PortfoliowelcomeV7.png)
+![Home page](assets/readme/PortfoliowelcomeV8.png)
 
 ## Pages
 
-- **Home:** intro, 3D model, selected work and a contact section
+- **Home:** intro, 3D model and selected work
 - **About:** who I am, my journey (education and volunteering) and tech stack
 - **Projects:** all my projects with filters (Front-End, Full-Stack, Data Analysis, Team Projects, UI/UX Design)
 - **Certs:** certificates grouped by issuer and online courses, with a preview of each certificate on hover
@@ -24,7 +24,13 @@ My personal portfolio website, where I show my projects, design work, certificat
 - Background is capped at 30 frames a second, so it stays smooth on laptops
 - Selected work section where the heading stays on screen and highlights the project you're looking at
 - Certificate preview that follows your mouse on the certs page
-- Typing animation in the hero section
+- Rolling job titles in the hero section
+- Smooth scrolling with Lenis
+- Page transitions, a panel slides over the page when you go to another one
+- Big headings slide in word by word as you scroll to them
+- Navbar hides when you scroll down and comes back when you scroll up
+- "View" circle that follows your mouse over project images
+- Footer with my local Singapore time and a back to top button
 - Scroll animations where each item fades in as it comes into view
 - Project filters, where a project can sit in more than one category
 - Image gallery popup for my design work, with arrow buttons and keyboard controls
@@ -52,6 +58,7 @@ My personal portfolio website, where I show my projects, design work, certificat
 - CSS
 - JavaScript
 - Three.js
+- Lenis (smooth scroll)
 - WebGL (GLSL shader for the background)
 - Formspree (contact form)
 - Archivo font (Google Fonts), Boxicons, Devicon and Iconify icons
