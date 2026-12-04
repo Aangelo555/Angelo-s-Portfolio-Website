@@ -64,6 +64,7 @@
 
 .project-links {
     display: flex;
+    align-items: center;
     gap: 2.5rem;
 }
 
@@ -87,6 +88,34 @@
     overflow: hidden;
     border-radius: 10px;
     border: 1px solid var(--line-color);
+}
+
+/* image links to the write-up when a project has one */
+a.feature-img {
+    display: block;
+}
+
+.feature-info h3 a {
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+.feature-info h3 a:hover {
+    color: var(--main-color);
+}
+
+/* "Read more" stands out from the other links */
+.card-link.read-more {
+    padding: 0.7rem 1.6rem;
+    border-radius: 8px;
+    background: var(--main-color);
+    color: var(--bg-color);
+    font-weight: 600;
+}
+
+.card-link.read-more:hover {
+    background: color-mix(in srgb, var(--main-color) 80%, white);
+    text-decoration: none;
 }
 
 .feature-img .project-img {

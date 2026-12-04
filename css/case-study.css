@@ -1,0 +1,1009 @@
+/* ==========================================================
+   CASE STUDY PAGE
+   Hero and cover, then a side index that stays on screen
+   next to the chapters. The index shows where you are and
+   lets you jump to any chapter.
+========================================================== */
+
+.case-hero,
+.case-layout,
+.case-next {
+    padding-left: 12%;
+    padding-right: 12%;
+}
+
+/* small grey label used for "On this page", credits etc */
+.b-label {
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 2rem;
+}
+
+/* ===========================
+   HERO
+=========================== */
+.case-hero {
+    padding-top: 15rem;
+    padding-bottom: 7rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 6rem;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: var(--main-color);
+}
+
+.case-meta {
+    font-size: 1.6rem;
+    color: var(--main-color);
+    margin-bottom: 2rem;
+}
+
+.case-hero h1 {
+    font-size: clamp(5rem, 10vw, 15rem);
+    font-weight: 700;
+    font-stretch: 115%;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+    max-width: 12ch;
+    text-wrap: balance;
+}
+
+/* summary + buttons on the left, facts on the right */
+.hero-row {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 3rem;
+    margin-top: 7rem;
+}
+
+.hero-intro {
+    grid-column: 1 / span 6;
+}
+
+.case-summary {
+    font-size: 2.3rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 3.6rem;
+}
+
+.case-facts {
+    grid-column: 8 / span 5;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.2rem 3rem;
+    align-content: start;
+}
+
+.case-facts dt {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 0.6rem;
+}
+
+.case-facts dd {
+    font-size: 1.7rem;
+    line-height: 1.45;
+}
+
+/* ===========================
+   COVER
+=========================== */
+.case-cover {
+    padding: 0 4%;
+}
+
+.case-cover img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 14px;
+}
+
+/* ===========================
+   LAYOUT: index on the left, chapters on the right
+=========================== */
+.case-layout {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 3rem;
+    padding-top: 12rem;
+}
+
+.case-index {
+    grid-column: 1 / span 3;
+    position: sticky;
+    top: 13rem;
+    align-self: start;
+}
+
+.case-chapters {
+    grid-column: 4 / -1;
+    min-width: 0;
+}
+
+/* ===========================
+   SIDE INDEX
+=========================== */
+.case-index ol {
+    position: relative;
+    list-style: none;
+    padding-left: 2rem;
+}
+
+/* grey track with a gold line that fills as you scroll */
+.case-index ol::before,
+.case-index ol::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.case-index ol::after {
+    background: var(--main-color);
+    transform-origin: top;
+    transform: scaleY(var(--progress, 0));
+}
+
+.case-index ol a {
+    display: flex;
+    gap: 1.2rem;
+    padding: 0.9rem 0;
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.45);
+    transition: color 0.3s ease;
+}
+
+.case-index ol a b {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.case-index ol a:hover,
+.case-index ol a.current {
+    color: var(--text-color);
+}
+
+.case-index ol a.current b {
+    color: var(--main-color);
+}
+
+.index-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 4rem;
+    padding-top: 2.4rem;
+    border-top: 1px solid var(--line-color);
+}
+
+.index-links a {
+    font-size: 1.6rem;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+}
+
+.index-links a:hover {
+    color: var(--main-color);
+}
+
+.index-links i {
+    font-size: 1.4rem;
+    vertical-align: middle;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* ===========================
+   CHAPTERS
+=========================== */
+.chapter {
+    padding: 0 0 14rem;
+    scroll-margin-top: 13rem;
+}
+
+.chapter-head {
+    margin-bottom: 5rem;
+}
+
+.chapter-tag {
+    display: flex;
+    gap: 1.2rem;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 1.6rem;
+}
+
+.chapter-tag b {
+    font-weight: 500;
+    color: var(--main-color);
+}
+
+.chapter-head h2 {
+    font-size: clamp(3.6rem, 4.2vw, 5.6rem);
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+}
+
+.block + .block {
+    margin-top: 6rem;
+}
+
+/* ===========================
+   BLOCKS
+=========================== */
+
+/* ----- Lead ----- */
+.b-lead {
+    max-width: 30em;
+    font-size: clamp(2.4rem, 2.2vw, 3rem);
+    font-weight: 500;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+}
+
+/* ----- Text ----- */
+.b-text {
+    max-width: 68rem;
+}
+
+.b-text p {
+    font-size: 1.85rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.b-text p + p {
+    margin-top: 1.8rem;
+}
+
+/* ----- Specs (label | detail rows) ----- */
+.b-specs dl div {
+    display: grid;
+    grid-template-columns: 22rem 1fr;
+    gap: 3rem;
+    padding: 1.8rem 0;
+    border-top: 1px solid var(--line-color);
+}
+
+.b-specs dl div:last-child {
+    border-bottom: 1px solid var(--line-color);
+}
+
+.b-specs dt {
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+
+.b-specs dd {
+    font-size: 1.7rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ----- Competitors ----- */
+.b-compare {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.b-compare article {
+    padding: 3.6rem;
+    background: var(--second-bg-color);
+    border-radius: 14px;
+}
+
+.b-compare h3 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.015em;
+    margin-bottom: 1.6rem;
+}
+
+.b-compare p {
+    font-size: 1.7rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ----- Grid (steps, features) ----- */
+.b-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.b-grid li {
+    padding: 3.2rem;
+    background: var(--second-bg-color);
+    border-radius: 14px;
+}
+
+.b-grid small,
+.b-points small {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--main-color);
+}
+
+.b-grid h3 {
+    margin: 2.4rem 0 0.8rem;
+    font-size: 2.1rem;
+    font-weight: 600;
+}
+
+.b-grid p {
+    font-size: 1.65rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.66);
+}
+
+/* ----- Numbered points ----- */
+.b-points {
+    list-style: none;
+    max-width: 68rem;
+}
+
+.b-points li {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    padding: 2.2rem 0;
+    border-top: 1px solid var(--line-color);
+}
+
+.b-points li:last-child {
+    border-bottom: 1px solid var(--line-color);
+}
+
+.b-points small {
+    padding-top: 0.4rem;
+}
+
+.b-points p {
+    font-size: 1.8rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+/* ----- Screenshot ----- */
+.b-image img {
+    display: block;
+    width: 100%;
+    border-radius: 14px;
+}
+
+.b-image figcaption {
+    margin-top: 1.4rem;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ----- Gallery (images side by side) ----- */
+.b-gallery {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+}
+
+.b-gallery img {
+    display: block;
+    width: 100%;
+    border-radius: 14px;
+}
+
+/* ----- Video ----- */
+.b-video video {
+    display: block;
+    width: 100%;
+    border-radius: 14px;
+    background: #000;
+}
+
+.b-gallery figcaption,
+.b-video figcaption {
+    margin-top: 1.4rem;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ----- Stack (front end -> back end -> database) ----- */
+.b-stack {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.b-stack div {
+    position: relative;
+    padding: 3.2rem;
+    background: var(--second-bg-color);
+    border-radius: 14px;
+}
+
+/* small arrow between each part */
+.b-stack div:not(:last-child)::after {
+    content: "\2192";
+    position: absolute;
+    top: 50%;
+    right: -1.6rem;
+    z-index: 1;
+    width: 3.2rem;
+    height: 3.2rem;
+    display: grid;
+    place-items: center;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: var(--bg-color);
+    font-size: 1.6rem;
+    color: var(--main-color);
+}
+
+.b-stack small {
+    display: block;
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.b-stack h3 {
+    margin-top: 2.4rem;
+    font-size: 2.4rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.015em;
+}
+
+.b-stack em {
+    display: block;
+    margin: 0.4rem 0 1.4rem;
+    font-style: normal;
+    font-size: 1.5rem;
+    color: var(--main-color);
+}
+
+.b-stack p {
+    font-size: 1.6rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.66);
+}
+
+/* ----- Table ----- */
+.b-table {
+    overflow-x: auto;
+}
+
+.b-table table {
+    width: 100%;
+    min-width: 56rem;
+    border-collapse: collapse;
+    font-size: 1.6rem;
+}
+
+.b-table th {
+    text-align: left;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.45);
+    padding: 0 2rem 1.4rem 0;
+}
+
+.b-table td {
+    padding: 1.5rem 2rem 1.5rem 0;
+    border-top: 1px solid var(--line-color);
+    color: rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+}
+
+/* code font for routes, component names etc */
+.b-table td.mono {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 1.5rem;
+}
+
+.b-table td:first-child {
+    color: var(--main-color);
+}
+
+/* ----- Code ----- */
+.b-code {
+    background: var(--second-bg-color);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.code-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 2.4rem;
+    border-bottom: 1px solid var(--line-color);
+    font-size: 1.4rem;
+}
+
+.code-bar b {
+    font-weight: 500;
+}
+
+.code-bar small {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.b-code pre {
+    padding: 2.4rem;
+    overflow-x: auto;
+}
+
+.b-code code {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 1.45rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.85);
+    white-space: pre;
+}
+
+.b-code i {
+    font-family: inherit;
+    font-style: normal;
+}
+
+.tok-comment {
+    color: rgba(255, 255, 255, 0.38);
+}
+
+.tok-string {
+    color: #a9c98a;
+}
+
+.tok-key {
+    color: var(--main-color);
+}
+
+.b-code figcaption {
+    padding: 1.4rem 2.4rem;
+    border-top: 1px solid var(--line-color);
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ----- Stats (big numbers) ----- */
+.b-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 3rem;
+}
+
+.b-stats div {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.b-stats dt {
+    font-size: clamp(3rem, 2.8vw, 4rem);
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.b-stats dd {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ----- Findings (question | answer) ----- */
+.b-findings {
+    list-style: none;
+}
+
+.b-findings li {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 4rem;
+    padding: 4rem 0;
+    border-top: 1px solid var(--line-color);
+}
+
+.b-findings li:last-child {
+    border-bottom: 1px solid var(--line-color);
+}
+
+.finding-q small {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--main-color);
+    margin-bottom: 1.2rem;
+}
+
+.finding-q h3 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.finding-a strong {
+    display: block;
+    font-size: clamp(4rem, 4vw, 5.6rem);
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--main-color);
+}
+
+.finding-a span {
+    display: block;
+    margin-top: 0.8rem;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.finding-a p {
+    margin-top: 1.6rem;
+    font-size: 1.7rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ----- Pipeline (my steps in gold) ----- */
+.b-pipeline {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+}
+
+.b-pipeline li {
+    padding: 2.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+}
+
+.b-pipeline li.mine {
+    border-color: color-mix(in srgb, var(--main-color) 55%, transparent);
+    background: color-mix(in srgb, var(--main-color) 6%, transparent);
+}
+
+.b-pipeline small {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.4rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.b-pipeline .mine small {
+    color: var(--main-color);
+}
+
+.b-pipeline em {
+    font-style: normal;
+    font-size: 1.2rem;
+}
+
+.b-pipeline h3 {
+    margin: 2rem 0 0.6rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.b-pipeline p {
+    font-size: 1.5rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ----- Tabs ----- */
+.tab-list {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    margin-bottom: 4rem;
+    background: var(--second-bg-color);
+    border-radius: 10px;
+}
+
+.tab-list button {
+    padding: 1rem 2rem;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    font: inherit;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+.tab-list button:hover {
+    color: var(--text-color);
+}
+
+.tab-list button[aria-selected="true"] {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+[role="tabpanel"] {
+    animation: tabIn 0.45s ease;
+}
+
+[role="tabpanel"] > * + * {
+    margin-top: 3.6rem;
+}
+
+@keyframes tabIn {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+}
+
+/* ===========================
+   CREDITS + REFERENCES
+=========================== */
+.case-sources {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    padding-top: 6rem;
+    border-top: 1px solid var(--line-color);
+}
+
+.case-sources ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+/* credits without a link */
+.case-sources li {
+    font-size: 1.6rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.case-sources a {
+    font-size: 1.6rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.2);
+    text-underline-offset: 0.35em;
+    transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+.case-sources a:hover {
+    color: var(--main-color);
+    text-decoration-color: var(--main-color);
+}
+
+/* ===========================
+   NEXT PROJECT
+=========================== */
+.case-next {
+    display: block;
+    margin-top: 12rem;
+    padding-top: 6rem;
+    padding-bottom: 10rem;
+    border-top: 1px solid var(--line-color);
+    color: var(--text-color);
+}
+
+.case-next small {
+    display: block;
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 2rem;
+}
+
+.case-next strong {
+    display: block;
+    max-width: 14ch;
+    text-wrap: balance;
+    font-size: clamp(4.4rem, 8vw, 12rem);
+    font-weight: 700;
+    font-stretch: 115%;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    transition: color 0.4s ease;
+}
+
+/* arrow sits right after the last word, even when the title wraps */
+.case-next i {
+    display: inline-block;
+    margin-left: 0.25em;
+    font-size: 0.7em;
+    vertical-align: middle;
+    transition: transform 0.4s ease;
+}
+
+.case-next:hover strong {
+    color: var(--main-color);
+}
+
+.case-next:hover i {
+    transform: translateX(2rem);
+}
+
+/* ===========================
+   SMALLER LAPTOPS
+=========================== */
+@media (max-width: 1200px) {
+    .case-hero,
+    .case-layout,
+    .case-next {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .case-cover {
+        padding: 0 3%;
+    }
+
+    .b-stack {
+        grid-template-columns: 1fr;
+    }
+
+    .b-pipeline {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* arrows point down when the parts stack */
+    .b-stack div:not(:last-child)::after {
+        content: "\2193";
+        top: auto;
+        bottom: -1.6rem;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* ===========================
+   TABLETS
+   index is hidden, chapters go full width
+=========================== */
+@media (max-width: 991px) {
+    .case-hero {
+        padding-top: 13rem;
+    }
+
+    .hero-row {
+        row-gap: 5rem;
+        margin-top: 5rem;
+    }
+
+    .hero-intro,
+    .case-facts,
+    .case-chapters {
+        grid-column: 1 / -1;
+    }
+
+    .case-index {
+        display: none;
+    }
+
+    .case-layout {
+        padding-top: 10rem;
+    }
+
+    .chapter {
+        padding-bottom: 10rem;
+        scroll-margin-top: 10rem;
+    }
+
+    .case-next {
+        margin-top: 10rem;
+    }
+}
+
+/* ===========================
+   PHONES
+=========================== */
+@media (max-width: 600px) {
+    .case-summary {
+        font-size: 2rem;
+    }
+
+    .case-cover img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .chapter-head {
+        margin-bottom: 4rem;
+    }
+
+    .block + .block {
+        margin-top: 4.5rem;
+    }
+
+    .b-compare,
+    .b-grid,
+    .b-pipeline,
+    .case-sources {
+        grid-template-columns: 1fr;
+    }
+
+    /* inline style sets the columns, so this needs !important to stack on phones */
+    .b-gallery {
+        grid-template-columns: 1fr !important;
+    }
+
+    .b-compare article,
+    .b-grid li,
+    .b-stack div {
+        padding: 2.6rem;
+    }
+
+    .b-specs dl div {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+    }
+
+    .b-findings li {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3rem 0;
+    }
+
+    .b-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.4rem;
+    }
+
+    .b-points li {
+        grid-template-columns: 4rem 1fr;
+    }
+
+    .b-points p {
+        font-size: 1.7rem;
+    }
+
+    .tab-list {
+        display: flex;
+        margin-bottom: 3rem;
+    }
+
+    .tab-list button {
+        flex: 1 1 auto;
+        padding: 1rem 1.4rem;
+    }
+
+    .b-code pre {
+        padding: 2rem;
+    }
+}

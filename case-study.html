@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project | Angelo Howe</title>
+    <meta name="description" content="Project write-up by Angelo Howe: the problem, competitors, features, how it was built and what's next.">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/case-study.css">
+    <link rel="icon" type="image/png" href="./assets/favicon_v15.png">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="header">
+        <a href="./index.html" class="logo"><svg class="logo-mark" viewBox="10 16 44 32" aria-hidden="true"><path d="M10.5,48 L29.5,16 L35.5,16 L17.48,48Z M29.5,16 H35.5 V48 H29.5Z M47.5,16 H53.5 V48 H47.5Z M24.64,33.5 H47.5 V39.5 H21.27Z"/></svg>Angelo <span>Howe</span></a>
+        <i class="bx bx-menu" id="menu-icon"></i>
+        <nav class="navbar">
+            <a href="./index.html">Home</a>
+            <a href="./about.html">About</a>
+            <a href="./projects.html" class="active-nav">Projects</a>
+            <a href="./certs.html">Certs</a>
+            <a href="./contact.html">Contact</a>
+            <a href="./assets/AngeloResume.pdf" target="_blank" class="nav-resume">Resume</a>
+        </nav>
+    </header>
+
+    <!-- ===== PROJECT =====
+         empty on purpose. case-study.js reads ?id= from the link
+         and fills this in from js/case-study-data.js -->
+    <main id="project"></main>
+
+    <div class="divider"></div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="projects-footer">
+        <div class="footer-row">
+            <div>
+                <p class="footer-sub">Designed and coded by Angelo Howe with HTML, CSS, JavaScript, Three.js and WebGL.</p>
+                <p class="footer-note">Hosted on Vercel. Last updated Dec 2026</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com/Aangelo555" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/angelo-h-a74b47377/" target="_blank">LinkedIn</a>
+                <a href="./contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- order matters: data first, then the page builder, then the shared script
+         (script.js sets up the scroll animations, so the page has to exist by then) -->
+    <script src="js/case-study-data.js"></script>
+    <script src="js/case-study.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
